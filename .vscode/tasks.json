@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Particle Simulator",
+      "type": "shell",
+      "command": "clang++",
+      "args": [
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-g3",
+        "-fcolor-diagnostics",
+
+        "main.cpp",
+        "3DVector.cpp",
+        "target.cpp",
+        "matrix.cpp",
+      
+        
+
+        "-I.",
+        "-I../cameras",
+        "-I../Math Algorithms",
+        "-I/opt/homebrew/include",
+
+        "-L/opt/homebrew/lib",
+        "-lglfw",
+
+        "-framework", "OpenGL",
+        "-framework", "Cocoa",
+        "-framework", "IOKit",
+        "-framework", "CoreVideo",
+        "-framework", "CoreFoundation",
+
+        "-o",
+        "main"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
